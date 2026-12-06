@@ -1,0 +1,8 @@
+# GSM Milestones
+1. Game catalog. A GameService that returns mock games as an Observable (of(...).pipe(delay(300))), and a list of game cards using the async pipe. This covers components, services, DI with inject(), and typed models.
+2. Search box. Add a search input that filters the catalog with debounceTime, distinctUntilChanged, and switchMap. This is the observable question you missed last time, so build it from memory before looking at my earlier example.
+3. Create-server form. A reactive form where the fields change by game (Minecraft: version, difficulty, game mode; Rust: map size, seed, wipe schedule; DayZ: map, mods). Include validators and one custom async validator that checks whether a server name is taken. This covers typed forms, FormGroup, FormArray, and conditional fields.
+4. Routing. Routes for /games, /create/:gameId, /servers, and /servers/:id, with lazy loading via loadComponent, and a canDeactivate guard that warns about unsaved form changes.
+5. Server dashboard. A list of servers with status badges and start/stop buttons. Simulate status changes with a service using BehaviorSubject or signals, plus interval for live updates. This covers state management and takeUntilDestroyed.
+6. HTTP layer. Replace the mocks with HttpClient calls to a fake API (for example json-server), and add an interceptor for an auth header and error handling. This is where the real backend plugs in later.
+7. Tests. Write a unit test for one service and one component with whatever test runner the CLI sets up.
