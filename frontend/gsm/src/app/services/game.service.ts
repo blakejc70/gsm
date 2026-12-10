@@ -28,7 +28,16 @@ const MOCK_GAMES: Game[] = [
 
 @Injectable({ providedIn: 'root' })
 export class GameService {
+    
     getGames(): Observable<Game[]> {
         return of(MOCK_GAMES).pipe(delay(300));
+    }
+
+    search(query: string): Observable<Game[]> {
+        const processedQuery = query.trim().toLowerCase();
+        const result = processedQuery
+            ? MOCK_GAMES.filter((game) => game.name.toLocaleLowerCase().includes(processedQuery))
+            : MOCK_GAMES;
+        return of(result).pipe(delay(300));
     }
 }
