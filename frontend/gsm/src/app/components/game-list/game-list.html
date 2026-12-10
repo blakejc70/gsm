@@ -1,8 +1,13 @@
-<ul class="grid" *ngIf="games$ | async as games; else loading">
-  <li *ngFor="let game of games; trackBy: trackById">
-    <app-game-card [game]="game"></app-game-card>
-  </li>
-</ul>
+<app-search-box (queryChange)="onSearch($event)"></app-search-box>
+
+<ng-container *ngIf="games$ | async as games; else loading">
+  <p *ngIf="games.length === 0">No games match your search.</p>
+  <ul class="grid">
+    <li *ngFor="let game of games; trackBy: trackById">
+      <app-game-card [game]="game"></app-game-card>
+    </li>
+  </ul>
+</ng-container>
 
 <ng-template #loading>
   <p>Loading games…</p>
