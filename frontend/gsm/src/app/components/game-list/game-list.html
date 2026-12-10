@@ -1,0 +1,9 @@
+<ul class="grid" *ngIf="games$ | async as games; else loading">
+  <li *ngFor="let game of games; trackBy: trackById">
+    <app-game-card [game]="game"></app-game-card>
+  </li>
+</ul>
+
+<ng-template #loading>
+  <p>Loading games…</p>
+</ng-template>
