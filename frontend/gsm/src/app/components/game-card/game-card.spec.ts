@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { AppModule } from '../../app.module';
 import { GameCard } from './game-card';
 import { Game } from '../../models/game';
 
@@ -16,7 +17,7 @@ describe('GameCard', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [GameCard],
+      imports: [AppModule],
     }).compileComponents();
 
     fixture = TestBed.createComponent(GameCard);
