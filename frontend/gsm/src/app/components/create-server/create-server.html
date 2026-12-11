@@ -1,0 +1,178 @@
+<form (submit)="onSubmit(); $event.preventDefault()">
+  <div>
+    <label for="gameId">Select Game</label>
+    <select id="gameId" name="gameId">
+        <option *ngFor="let game of games" [value]="game.id">
+          {{ game.name }}
+        </option>
+    </select>
+
+    <p *ngIf="activeGame as game" [style.border-left]="'4px solid ' + game.accent" style="padding-left: 8px;">
+      {{ game.description }}
+    </p>
+  </div>
+
+  <div>
+    <label for="serverName">Server Name</label>
+    <input id="serverName" type="text" name="serverName" placeholder="e.g., Survival-Hub" />
+
+    <small *ngIf="serverForm.controls.serverName.pending">Checking availability...</small>
+
+    <div class="error" *ngIf="serverForm.controls.serverName.invalid && serverForm.controls.serverName.touched">
+        <span *ngIf="serverForm.controls.serverName.hasError('required')">
+            Server name is required.
+        </span>
+        <span *ngIf="serverForm.controls.serverName.hasError('minlength')">
+            Must be at least 3 characters long.
+        </span>
+        <span *ngIf="serverForm.controls.serverName.hasError('pattern')">
+            Only letters, numbers, spaces, hyphens, and underscores are allowed.
+        </span>
+        <span *ngIf="serverForm.controls.serverName.hasError('nameTaken')">
+            That name is already taken.
+        </span>
+    </div>
+  </div>
+
+  <div>
+    <label for="port">Server Port</label>
+    <input id="port" type="number" name="port" />
+    <span class="error" *ngIf="serverForm.controls.port.invalid && serverForm.controls.port.touched">
+        Port must be between 1024 and 65535.
+    </span>
+  </div>
+
+  <hr />
+
+  <ng-container *ngSwitch="selectedGameId">
+    <!-- minecraft specific options -->
+    <div *ngSwitchCase="'minecraft'" [formGroup]="minecraftSettings">
+        <h3>Minecraft Settings</h3>
+
+        <div>
+          <label for="mcVersion">Version</label>
+          <input id="mcVersion" type="text" formControlName="version" />
+      </div>
+
+      <div>
+        <label for="mcDifficulty">Difficulty</label>
+        <select id="mcDifficulty" formControlName="difficulty">
+          <option value="peaceful">Peaceful</option>
+          <option value="easy">Easy</option>
+          <option value="normal">Normal</option>
+          <option value="hard">Hard</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="mcGameMode">Game Mode</label>
+        <select id="mcGameMode" formControlName="gameMode">
+          <option value="survival">Survival</option>
+          <option value="creative">Creative</option>
+          <option value="adventure">Adventure</option>
+          <option value="spectator">Spectator</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="mcMaxPlayers">Max Players</label>
+        <input id="mcMaxPlayers" type="number" formControlName="maxPlayers" />
+      </div>
+
+      <div>
+        <label for="mcSeed">World Seed (Optional)</label>
+        <input id="mcSeed" type="text" formControlName="seed" placeholder="Leave blank for random" />
+      </div>
+
+      <div>
+        <label>
+          <input type="checkbox" formControlName="pvp" />
+          Enable PvP
+        </label>
+      </div>
+    </div>
+    
+    <!-- rust specific options -->
+     <div *ngSwitchCase="'rust'" [formGroup]="rustSettings">
+      <h3>Rust Settings</h3>
+
+      <div>
+        <label for="rustMapSize">Map Size (1000 - 6000)</label>
+        <input id="rustMapSize" type="number" formControlName="mapSize" />
+      </div>
+
+      <div>
+        <label for="rustSeed">Map Seed</label>
+        <input id="rustSeed" type="number" formControlName="seed" />
+      </div>
+
+      <div>
+        <label for="rustWipe">Wipe Schedule</label>
+        <select id="rustWipe" formControlName="wipeSchedule">
+          <option value="weekly">Weekly</option>
+          <option value="biweekly">Bi-Weekly</option>
+          <option value="monthly">Monthly</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="rustMaxPlayers">Max Players</label>
+        <input id="rustMaxPlayers" type="number" formControlName="maxPlayers" />
+      </div>
+
+      <div>
+        <label for="rustUpkeep">Decay Upkeep Multiplier</label>
+        <input id="rustUpkeep" type="number" step="0.1" formControlName="decayUpkeep" />
+      </div>
+    </div>
+
+    <!-- dayz specific options -->
+     <div *ngSwitchCase="'dayz'" [formGroup]="dayzSettings">
+      <h3>DayZ Settings</h3>
+
+      <div>
+        <label for="dayzMap">Map</label>
+        <select id="dayzMap" formControlName="map">
+          <option value="chernarusplus">Chernarusplus</option>
+          <option value="enoch">Livonia (Enoch)</option>
+          <option value="sakhal">Sakhal</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="dayzMaxPlayers">Max Players</label>
+        <input id="dayzMaxPlayers" type="number" formControlName="maxPlayers" />
+      </div>
+
+      <div>
+        <label for="dayzPerspective">Camera Perspective</label>
+        <select id="dayzPerspective" formControlName="perspective">
+          <option value="both">1st &amp; 3rd Person</option>
+          <option value="firstPersonOnly">1st Person Only</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="dayzTime">Time Acceleration (1x - 64x)</label>
+        <input id="dayzTime" type="number" formControlName="timeAcceleration" />
+      </div>
+
+      <div formArrayName="mods">
+        <label>Steam Workshop Mod IDs</label>
+        <div *ngFor="let modControl of dayzSettings.controls.mods.controls; let i = index">
+          <input type="text" [formControlName]="i" placeholder="Workshop ID" />
+          <button type="button" (click)="removeDayzMod(i)">Remove</button>
+
+          <span class="error" *ngIf="modControl.invalid && modControl.touched">
+            Workshop ID must be numeric.
+          </span>
+        </div>
+        <button type="button" (click)="addDayzMod()">+ Add Mod</button>
+      </div>
+    </div>
+  </ng-container>
+
+  <button type="submit" [disabled]="serverForm.pending">
+    {{ serverForm.pending ? 'Validating...' : 'Create Server' }}
+  </button>
+</form>

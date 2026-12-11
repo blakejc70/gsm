@@ -25,7 +25,7 @@ export interface RustSettings {
   decayUpkeep: number; // Multiplier (e.g., 1.0 = vanilla, 0.5 = half upkeep)
 }
 
-export interface DayzSettings {
+export interface DayZSettings {
   map: 'chernarusplus' | 'enoch' | 'sakhal';
   maxPlayers: number;
   perspective: 'both' | 'firstPersonOnly';
@@ -36,4 +36,4 @@ export interface DayzSettings {
 export type ServerConfig = 
   | { gameId: 'minecraft'; serverName: string; port: number; settings: MinecraftSettings }
   | { gameId: 'rust'; serverName: string; port: number; settings: RustSettings }
-  | { gameId: 'dayz'; serverName: string; port: number; settings: DayzSettings };
+  | { gameId: 'dayz'; serverName: string; port: number; settings: DayZSettings };
