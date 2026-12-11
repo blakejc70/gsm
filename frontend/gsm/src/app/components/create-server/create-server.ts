@@ -139,11 +139,9 @@ export class CreateServer implements OnInit, OnDestroy {
       return;
     }
 
-    // Navigate to the games list after successful submission
-    //this.router.navigate(['/games']);
-
     const payload = this.serverForm.getRawValue() as ServerConfig;
 
+    this.router.navigate(['/games']);
   }
 
   onCancel(): void {

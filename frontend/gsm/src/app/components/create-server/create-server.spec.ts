@@ -19,4 +19,15 @@ describe('CreateServer', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('updates the server name control when the user types', () => {
+    const input: HTMLInputElement = fixture.nativeElement.querySelector('#serverName');
+
+    input.value = 'TestServer';
+    input.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+
+    expect(component.serverForm.controls.serverName.value).toBe('TestServer');
+    expect(component.serverForm.controls.serverName.hasError('required')).toBe(false);
+  });
 });

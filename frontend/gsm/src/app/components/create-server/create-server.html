@@ -1,7 +1,7 @@
-<form (submit)="onSubmit(); $event.preventDefault()">
+<form [formGroup]="serverForm" (ngSubmit)="onSubmit()">
   <div>
     <label for="gameId">Select Game</label>
-    <select id="gameId" name="gameId">
+    <select id="gameId" formControlName="gameId">
         <option *ngFor="let game of games" [value]="game.id">
           {{ game.name }}
         </option>
@@ -14,7 +14,7 @@
 
   <div>
     <label for="serverName">Server Name</label>
-    <input id="serverName" type="text" name="serverName" placeholder="e.g., Survival-Hub" />
+    <input id="serverName" type="text" formControlName="serverName" placeholder="e.g., Survival-Hub" />
 
     <small *ngIf="serverForm.controls.serverName.pending">Checking availability...</small>
 
@@ -36,7 +36,7 @@
 
   <div>
     <label for="port">Server Port</label>
-    <input id="port" type="number" name="port" />
+    <input id="port" type="number" formControlName="port" />
     <span class="error" *ngIf="serverForm.controls.port.invalid && serverForm.controls.port.touched">
         Port must be between 1024 and 65535.
     </span>
