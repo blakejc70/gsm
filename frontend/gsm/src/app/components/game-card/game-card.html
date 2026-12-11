@@ -2,5 +2,5 @@
   <h2>{{ game.name }}</h2>
   <p>{{ game.description }}</p>
   <small>Default port {{ game.defaultPort }}</small>
-  <button type="button">Create server</button>
+  <button type="button" (click)="onCreateServerClick()">Create server</button>
 </article>

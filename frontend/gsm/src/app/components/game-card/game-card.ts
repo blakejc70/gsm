@@ -1,5 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { Game } from '../../models/game';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-game-card',
@@ -9,5 +10,12 @@ import { Game } from '../../models/game';
 })
 
 export class GameCard {
+
+  constructor(private router: Router) {}
+  
   @Input({ required: true }) game!: Game;
+
+  onCreateServerClick(): void {
+    this.router.navigate(['/games/create']);
+  }
 }
